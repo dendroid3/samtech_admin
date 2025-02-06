@@ -1,12 +1,37 @@
 <?php
 
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('welcome');
+
+
+Route::get('/test', function () {
+  echo "Hello World!";
 });
-Route::get('/home', function () {
-    return view('welcome');
+
+Route::get('/clear-cache', function () {
+    // Clear application cache
+    Artisan::call('cache:clear');
+
+    // Clear configuration cache
+    Artisan::call('config:clear');
+
+    // Clear view cache
+    Artisan::call('view:clear');
+
+    // Clear route cache
+    Artisan::call('route:clear');
+
+    return "All caches cleared successfully!";
+});
+
+Route::get('/optimize', function () {
+    // Cache configuration and routes (for production)
+    Artisan::call('config:cache');
+    Artisan::call('route:cache');
+
+    return "Configuration and routes cached successfully!";
 });
 
 Auth::routes();
