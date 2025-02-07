@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -14,10 +15,14 @@ class PropertiesController extends Controller
     {
         // Store primary Image
         $primary_image = $request -> file('primaryImage');
-        
         $primary_image_extension = $primary_image->getClientOriginalExtension();
         $primary_image_file_name = time() . '_' . Str::random(10) . '.' . $primary_image_extension;
-        $primary_image_url = "/storage/" . $primary_image->storeAs('images', $primary_image_file_name, 'public');
+
+        // Store the image in the public folder
+        $primary_image->move(public_path('property_images'), $primary_image_file_name);
+
+        // Generate the URL for the stored image
+        $primary_image_url = "/property_images/" . $primary_image_file_name;
 
         $property = new Property();
         $property->title = $request-> title;
@@ -34,7 +39,13 @@ class PropertiesController extends Controller
         $secondary_images = $request -> file('secondaryImages');
         foreach ($secondary_images as $image) {
             $filename = time() . '_' . $image->getClientOriginalName();
-            $imageUrl = "/storage/" . $image->storeAs('images', $filename, 'public');
+            
+            // Store the image in the public folder
+            $image->move(public_path('property_images'), $filename);
+
+            // Generate the URL for the stored image
+            $imageUrl = "/property_images/" . $filename;
+
             $property->propertyImages()->create([
                 'property_id' => $property -> id,
                 'image_url' => $imageUrl

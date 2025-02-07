@@ -21,7 +21,15 @@
         <label for="projectImage">Image:</label> <br>
         <input type="file" id="projectImage" class="form-control" @change="handleImageUpload" accept="image/*" required>
       </div>
-      <button type="submit" class="btn btn-success mt-4">Add Project</button>
+      <button type="submit" class="btn btn-success mt-4" :class="{'disabled': is_loading}">
+        <span v-if="is_loading">
+          <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          Adding...
+        </span>
+        <span v-else>
+          Add Project
+        </span>
+      </button>
     </form>
   </div>
 </template>
@@ -35,6 +43,7 @@
           projectType: '',
           projectDescription: '',
           projectLocation: '',
+          is_loading: false
         };
       },
       methods: {
@@ -51,16 +60,19 @@
           this.formData.append('description', this.projectDescription);
           this.formData.append('location', this.projectLocation);
           this.formData.append('type', this.projectType);
+          this.is_loading = true
 
           // You can now send this.formData to your server using an HTTP request, e.g., axios or fetch
           axios.post('/api/projects/create', this.formData)
             .then(response => {
               console.log('Project successfully added:', response.data);
               alert('Project successfully added!');
-                window.location.reload();
+              this.is_loading = false
+              window.location.reload();
             })
             .catch(error => {
-              console.error('There was an error adding the project:', error);
+              this.is_loading = false
+              alert('There was an error adding the project!');
             });
         }
       }

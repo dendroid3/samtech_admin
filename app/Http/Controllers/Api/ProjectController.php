@@ -13,11 +13,15 @@ class ProjectController extends Controller
     {
         // Store primary Image
         $primary_image = $request -> file('primaryImage');
-        
         $primary_image_extension = $primary_image->getClientOriginalExtension();
         $primary_image_file_name = time() . '_' . Str::random(10) . '.' . $primary_image_extension;
-        $primary_image_url = "/storage/" . $primary_image->storeAs('projects', $primary_image_file_name, 'public');
 
+        // Store the image in the public folder
+        $primary_image->move(public_path('project_images'), $primary_image_file_name);
+
+        // Generate the URL for the stored image
+        $primary_image_url = "/project_images/" . $primary_image_file_name;
+        
         $project = new Project();
         $project->name = $request-> name;
         $project->description = $request->description;
@@ -27,6 +31,7 @@ class ProjectController extends Controller
         $project->save();
 
         return response()->json([
+            'project' => $project,
             'message' => 'Project created successfully'
         ]);
     }

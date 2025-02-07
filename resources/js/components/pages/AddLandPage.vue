@@ -25,7 +25,15 @@
         <label for="secondaryImages">Secondary Images:</label> <br>
         <input type="file" id="secondaryImages" class="form-control" @change="handleSecondaryImagesUpload" accept="image/*" multiple>
       </div>
-      <button type="submit" class="btn btn-success mt-4">Add Land</button>
+      <button type="submit" class="btn btn-success mt-4" :class="{'disabled': is_loading}">
+        <span v-if="is_loading">
+          <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+          Adding...
+        </span>
+        <span v-else>
+          Add Land
+        </span>
+      </button>
     </form>
   </div>
 </template>
@@ -39,6 +47,7 @@
           landDescription: '',
           landLocation: '',
           landPrice: null,
+          is_loading: false
         };
       },
       methods: {
@@ -66,15 +75,18 @@
           this.formData.append('location', this.landLocation);
           this.formData.append('price', this.landPrice);
 
+          this.is_loading = true;
           // You can now send this.formData to your server using an HTTP request, e.g., axios or fetch
           axios.post('/api/land/create', this.formData)
             .then(response => {
               console.log('Land successfully added:', response.data);
               alert('Land successfully added!');
-                window.location.reload();
+              this.is_loading = false;
+              window.location.reload();
             })
             .catch(error => {
-              console.error('There was an error adding the land:', error);
+              alert("There was an error adding the land!")
+              this.is_loading = false;
             });
         }
       }

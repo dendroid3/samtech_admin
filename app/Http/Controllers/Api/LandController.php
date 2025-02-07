@@ -16,7 +16,13 @@ class LandController extends Controller
         $primary_image = $request -> file('primaryImage');
         $primary_image_extension = $primary_image->getClientOriginalExtension();
         $primary_image_file_name = time() . '_' . Str::random(10) . '.' . $primary_image_extension;
-        $primary_image_url = "/storage/" . $primary_image->storeAs('lands', $primary_image_file_name, 'public');
+
+        // Store the image in the public folder
+        $primary_image->move(public_path('land_images'), $primary_image_file_name);
+
+        // Generate the URL for the stored image
+        $primary_image_url = "/land_images/" . $primary_image_file_name;
+
 
         $land = new Land();
         $land->title = $request-> title;
@@ -30,7 +36,14 @@ class LandController extends Controller
         $secondary_images = $request -> file('secondaryImages');
         foreach ($secondary_images as $image) {
             $filename = time() . '_' . $image->getClientOriginalName();
-            $imageUrl = "/storage/" . $image->storeAs('lands', $filename, 'public');
+
+            // Store the image in the public folder
+            $image->move(public_path('land_images'), $filename);
+
+            // Generate the URL for the stored image
+            $imageUrl = "/land_images/" . $filename;
+
+              
             $land->landImages()->create([
                 'land_id' => $land -> id,
                 'image_url' => $imageUrl
