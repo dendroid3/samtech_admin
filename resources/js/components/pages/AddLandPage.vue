@@ -2,6 +2,14 @@
   <div class="container">
     <form @submit.prevent="submitForm">
       <div>
+        <label for="landStatus">Land Status:</label> <br>
+        <select id="landStatus" class="form-control" v-model="landStatus" required>
+          <option value="" disabled>Select Status</option>
+          <option value="available">Available</option>
+          <option value="sold">Sold</option>
+        </select>
+      </div>
+      <div>
         <label for="landName">Land Name:</label> <br>
         <input type="text" id="landName" class="form-control" v-model="landName" required>
       </div>
@@ -25,7 +33,9 @@
         <label for="secondaryImages">Secondary Images:</label> <br>
         <input type="file" id="secondaryImages" class="form-control" @change="handleSecondaryImagesUpload" accept="image/*" multiple>
       </div>
-      <button type="submit" class="btn btn-success mt-4" :class="{'disabled': is_loading}">
+      <button type="submit" class="btn btn-success mt-4" :class="{
+        'disabled': is_loading || !landStatus || !landName || !landDescription || !landLocation || !landPrice
+      }">
         <span v-if="is_loading">
           <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
           Adding...
@@ -43,6 +53,7 @@
       data() {
         return {
           formData: new FormData(),
+          landStatus: '',
           landName: '',
           landDescription: '',
           landLocation: '',
@@ -70,6 +81,7 @@
         submitForm() {
           // Handle form submission
           
+          this.formData.append('status', this.landStatus);
           this.formData.append('title', this.landName);
           this.formData.append('description', this.landDescription);
           this.formData.append('location', this.landLocation);

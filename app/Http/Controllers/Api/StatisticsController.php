@@ -17,7 +17,11 @@ class StatisticsController extends Controller
     }
 
     public function land(Request $request) {
-        $count = Land::count();
+        if($request -> sold){
+            $count = Land::query() -> where ('is_active', false) -> count();
+        } else {
+            $count = Land::query() -> where ('is_active', true) -> count();
+        }
         return response()->json($count);
     }
 

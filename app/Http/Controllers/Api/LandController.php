@@ -29,7 +29,12 @@ class LandController extends Controller
         $land->description = $request->description;
         $land->location = $request->location;
         $land->price = $request->price;
-        $land->is_active = true;
+
+        if($request -> status == 'available'){
+            $land->is_active = true;
+        } else {
+            $land->is_active = false;
+        }
         $land->image_url = $primary_image_url;
         $land->save();
 
@@ -73,15 +78,39 @@ class LandController extends Controller
         );
     }
 
+    public function update(Request $request)
+    {
+        $land = Land::find($request->land_id);
+
+        if(!$land) {
+            return response()->json([
+                'message' => 'Land not found'
+            ], 404);
+        }
+
+        $land -> push();
+
+        return response()->json([
+            'message' => 'Land Status Changed'
+        ]);
+    }
+
     public function get(Request $request)
     {
-        $query = Land::query() -> where('is_active', true);
 
+        $query = Land::query();
+
+        if($request -> sold){
+            $query -> where('is_active', false);
+        } else {
+            $query -> where('is_active', true);
+        }
+        
         if ($request->has('location')) {
             $query->where('location', $request->input('location'));
         }
+        $lands = $query->paginate(10)->appends($request->except('page'));
 
-        $lands = $query-> paginate(6);
         return response()->json(
             $lands
         );

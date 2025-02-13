@@ -19,6 +19,7 @@ Route::group(['prefix' => 'properties'], function(){
 Route::group(['prefix' => 'land'], function(){
     Route::get('/view',  [App\Http\Controllers\Api\LandController::class, 'view']);
     Route::get('/get',  [App\Http\Controllers\Api\LandController::class, 'get']);
+    Route::get('/update',  [App\Http\Controllers\Api\LandController::class, 'update']);
     Route::post('/create',  [App\Http\Controllers\Api\LandController::class, 'create']);
     Route::delete('/delete',  [App\Http\Controllers\Api\LandController::class, 'delete']);
 

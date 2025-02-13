@@ -99,7 +99,10 @@
                         <menu-card :title="'Properties'" :url="'{{ env('APP_URL') }}/api/statistics/property'" :link="'properties'"></menu-card>
                     </div>
                     <div class="col-md-3">
-                        <menu-card :title="'Land'" :url="'{{ env('APP_URL') }}/api/statistics/land'" :link="'/lands'"></menu-card>
+                        <menu-card :title="'Land On Sale'" :url="'{{ env('APP_URL') }}/api/statistics/land'" :link="'/lands?on_sale=true'"></menu-card>
+                    </div>
+                    <div class="col-md-3">
+                        <menu-card :title="'Sold-Out Land'" :url="'{{ env('APP_URL') }}/api/statistics/land?sold=true'" :link="'/lands?on_sale=false'"></menu-card>
                     </div>
                     <div class="col-md-3">
                         <menu-card :title="'Projects'" :url="'{{ env('APP_URL') }}/api/statistics/project'" :link="'/projects'"></menu-card>

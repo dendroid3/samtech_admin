@@ -38,7 +38,7 @@ class ProjectController extends Controller
 
     public function get(Request $request)
     {
-        $projects = Project::query() -> paginate(6);
+        $projects = Project::query() -> paginate(10);
         return response()->json(
             $projects
         );

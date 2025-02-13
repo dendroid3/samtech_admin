@@ -69,7 +69,7 @@ class PropertiesController extends Controller
             $query->where('location', $request->input('location'));
         }
 
-        $properties = $query-> paginate(6);
+        $properties = $query-> paginate(10);
         return response()->json(
             $properties
         );

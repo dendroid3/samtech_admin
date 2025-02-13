@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="container-fluid d-flex justify-content-between align-items-center">
-      <h1 class="display-6 mb-4">Lands on Sale</h1>
+      <h1 class="display-6 mb-4">{{on_sale ? "Lands on Sale" : "Sold-Out Land"}}</h1>
       <button class="btn btn-primary mb-4" @click="addLand">Add Land</button>
     </div>
     <section>
@@ -20,7 +20,9 @@
             <td data-label="Title">{{ land.title }}</td>
             <td data-label="Location">{{ land.location }}</td>
             <td data-label="Description">{{ land.description }}</td>
-            <td data-label="Active">{{ land.is_active ? 'Yes' : 'No' }}</td>
+            <td data-label="Active">
+              <button class="btn btn-success btn-sm" @click="changeLandStatus(land.id)">Put {{ land.is_active ? 'Out' : 'In' }} of Sale</button>
+            </td>
             <td data-label="Actions">
               <button class="btn btn-success btn-sm" @click="viewLand(land.id)">View</button>
             </td>
@@ -45,7 +47,8 @@
   name: 'LandsPage',
 
   props: [
-    'baseUrl'
+    'baseUrl',
+    'on_sale'
   ],
 
   data() {
@@ -56,14 +59,27 @@
 
   methods: {
     fetchLands(rawUrl) {
-      const url = rawUrl || '/api/land/get'
+      const url = rawUrl || `/api/land/get?${!this.on_sale ? 'sold=true' : ''}`
       fetch(`${url}`)
         .then(response => response.json())
         .then(data => {
           this.lands = data;
-          console.log(data)
         })
         .then(json => console.log(json))
+    },
+
+    changeLandStatus(land_id){
+      const prompt_message = 'You are about to change the status of this land.\nProceed?'
+      if(!confirm(prompt_message)){
+        return
+      }
+      const url = `/api/land/update?land_id=${land_id}`
+      fetch(`${url}`)
+        .then(response => response.json())
+        .then(message => {
+          alert(message.message)
+          this.fetchLands()
+        })
     },
 
     viewLand(landId){
