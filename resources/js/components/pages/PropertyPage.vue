@@ -44,7 +44,8 @@
         </div>
       </div>
       <div class="mt-3"></div>
-        <button @click="deleteProperty" class="btn btn-danger">Delete</button>
+        <button @click="editProperty" class="btn btn-primary m-2">Edit</button>
+        <button @click="deleteProperty" class="btn btn-danger m-2">Delete</button>
       </div>
   </div>
 </template>
@@ -69,6 +70,11 @@ export default {
           console.log(data)
         })
         .then(json => console.log(json))
+    },
+  
+    editProperty() {
+      const propertyId = new URLSearchParams(window.location.search).get('property_id');
+      window.location.href = `/edit-property?property_id=${propertyId}`;
     },
 
     deleteProperty() {

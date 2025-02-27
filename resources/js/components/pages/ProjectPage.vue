@@ -28,7 +28,8 @@
       </h3>
       <img :src="project.image_url" alt="Primary Image" class="img-fluid">
       <div class="mt-3"></div>
-        <button @click="deleteProject" class="btn btn-danger">Delete</button>
+        <button @click="editProject" class="btn btn-primary m-2">Edit</button>
+        <button @click="deleteProject" class="btn btn-danger m-2">Delete</button>
       </div>
   </div>
 </template>
@@ -53,6 +54,11 @@ export default {
           console.log(data)
         })
         .then(json => console.log(json))
+    },
+
+    editProject() {
+      const projectId = new URLSearchParams(window.location.search).get('project_id');
+      window.location.href = `/edit-project?project_id=${projectId}`;
     },
 
     deleteProject() {

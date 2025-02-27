@@ -41,6 +41,11 @@ class HomeController extends Controller
         return view('add-property');
     }
 
+    public function editProperty()
+    {
+        return view('edit-property');
+    }
+
     public function lands()
     {
         return view('lands');
@@ -51,12 +56,15 @@ class HomeController extends Controller
         return view('land');
     }
 
-    
     public function addLand()
     {
         return view('add-land');
     }
 
+    public function editLand()
+    {
+        return view('edit-land');
+    }
     
     public function projects()
     {
@@ -72,5 +80,10 @@ class HomeController extends Controller
     public function addProject()
     {
         return view('add-project');
+    }
+
+    public function editProject()
+    {
+        return view('edit-project');
     }
 }

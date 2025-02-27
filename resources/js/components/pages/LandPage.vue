@@ -32,7 +32,8 @@
         </div>
       </div>
       <div class="mt-3"></div>
-        <button @click="deleteLand" class="btn btn-danger">Delete</button>
+        <button @click="editLand" class="btn btn-primary m-2">Edit</button>
+        <button @click="deleteLand" class="btn btn-danger m-2">Delete</button>
       </div>
   </div>
 </template>
@@ -57,6 +58,11 @@ export default {
           console.log(data)
         })
         .then(json => console.log(json))
+    },
+
+    editLand() {
+      const landId = new URLSearchParams(window.location.search).get('land_id');
+      window.location.href = `/edit-land?land_id=${landId}`;
     },
 
     deleteLand() {
