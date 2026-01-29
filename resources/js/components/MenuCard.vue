@@ -48,7 +48,9 @@ export default {
   cursor: pointer;
 }
 .card-header {
-  background-color: #00B98E;
+  background-color: red;
+  color: white;
+  font-weight: 900;
   border-bottom: 1px solid #ccc;
   padding: 0.75rem 1.25rem;
 }

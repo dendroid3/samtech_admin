@@ -172,6 +172,8 @@ class LandController extends Controller
     public function get(Request $request)
     {
 
+        \Log::info(config('database.connections.sqlite.database'));
+
         $query = Land::query();
 
         if($request -> sold){

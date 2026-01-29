@@ -96,7 +96,7 @@
 
                 <div class="row justify-content-center">
                     <div class="col-md-3">
-                        <menu-card :title="'Properties'" :url="'{{ env('APP_URL') }}/api/statistics/property'" :link="'properties'"></menu-card>
+                    <menu-card :title="'Properties'" :url="'{{ env('APP_URL') }}/api/statistics/property'" :link="'properties'" ></menu-card>
                     </div>
                     <div class="col-md-3">
                         <menu-card :title="'Land On Sale'" :url="'{{ env('APP_URL') }}/api/statistics/land'" :link="'/lands?on_sale=true'"></menu-card>

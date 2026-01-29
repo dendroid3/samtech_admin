@@ -19,7 +19,7 @@
       </div>
       <div v-if="project && !newPrimaryImagePreview" class="image">
         <label for="primaryImage:">Primary Image:</label> <br>
-        <img :src="`https://admin.dasipsventures.com${project.image_url}`" alt="Primary Project Image" class="img-fluid d-flex">
+        <img :src="`http://localhost:8000${project.image_url}`" alt="Primary Project Image" class="img-fluid d-flex">
         <div style="position: absolute; bottom: 10px; right: 10px; left: 10px; padding: 1rem; color: white;" class="text-center">
           <input type="file" id="projectImage" class="form-control d-none" @change="handleImageUpload" accept="image/*">
           <button type="button" class="btn bg-primary text-white" @click.stop="clickOnProjectImageInput">Change</button>

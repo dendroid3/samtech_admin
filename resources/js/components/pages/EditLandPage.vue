@@ -28,7 +28,7 @@
       
       <div v-if="land && !newPrimaryImagePreview" class="image">
         <label for="primaryImage:">Primary Image:</label> <br>
-        <img :src="`https://admin.dasipsventures.com${land.image_url}`" alt="Primary Land Image" class="img-fluid d-flex">
+        <img :src="`http://localhost:8000${land.image_url}`" alt="Primary Land Image" class="img-fluid d-flex">
         <div style="position: absolute; bottom: 10px; right: 10px; left: 10px; padding: 1rem; color: white;" class="text-center">
           <input type="file" id="landImage" class="form-control d-none" @change="handleImageUpload" accept="image/*">
           <button class="btn bg-primary text-white" @click.stop="clickOnLandImageInput">Change</button>
@@ -57,7 +57,7 @@
             v-for="image in land_images"
           >
             <img
-              :src="`https://admin.dasipsventures.com${image}`"
+              :src="`http://localhost:8000${image}`"
               alt="Primary Land Image"
               class="img-fluid d-flex"
               style="position: relatdive; background: pink; z-index: 1;"
@@ -78,7 +78,7 @@
             v-for="image in removedSecondaryImages"
           >
             <img
-              :src="`https://admin.dasipsventures.com${image}`"
+              :src="`http://localhost:8000${image}`"
               alt="Primary Land Image"
               class="img-fluid d-flex"
               style="position: relatdive; background: pink; z-index: 1;"
